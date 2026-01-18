@@ -1,0 +1,59 @@
+#spring.application.name=shop
+#
+#spring.datasource.url=jdbc:postgresql://localhost:5432/shop_51
+#spring.datasource.username=my_user
+#spring.datasource.password=pos1234
+#spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop_51
+    username: postgres
+    password: pos1234
+    driver-class-name: org.postgresql.Driver
+
+  application:
+    name: Shop
+
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.xml
+
+  jpa:
+    properties:
+      hibernate:
+        auto_quote_keyword: true
+
+  mail:
+    username: alexandra.25101980@gmail.com
+    password: jmumwcedapcyfmfm
+    host: smtp.gmail.com
+    port: 587
+    properties:
+      mail:
+        debug: false
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            protocols: TLSv1.2
+            trust: smtp.gmail.com
+
+server:
+  port: 9090
+  servlet:
+    context-path: /api
+
+logging:
+  file:
+    name: logs/log.log
+  level:
+    root: info
+    org.springframework.security: DEBUG
+
+messages:
+  hello: Hello from local application!
+
+#  jmum wced apcy fmfm
+
+

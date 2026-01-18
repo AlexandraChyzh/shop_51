@@ -1,0 +1,51 @@
+2026-01-15T17:12:45.281Z  INFO 12408 --- [Shop] [main] ait._1.shop.ShopApplication              : Starting ShopApplication using Java 17.0.13 with PID 12408 (C:\Users\alexa\Desktop\shop_51\shop\target\classes started by alexa in C:\Users\alexa\Desktop\shop_51)
+2026-01-15T17:12:45.307Z  INFO 12408 --- [Shop] [main] ait._1.shop.ShopApplication              : The following 1 profile is active: "dev"
+2026-01-15T17:12:47.590Z  INFO 12408 --- [Shop] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-15T17:12:47.718Z  INFO 12408 --- [Shop] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 109 ms. Found 5 JPA repository interfaces.
+2026-01-15T17:12:49.599Z  INFO 12408 --- [Shop] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-01-15T17:12:49.622Z  INFO 12408 --- [Shop] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-15T17:12:49.622Z  INFO 12408 --- [Shop] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-01-15T17:12:49.778Z  INFO 12408 --- [Shop] [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2026-01-15T17:12:49.780Z  INFO 12408 --- [Shop] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4295 ms
+2026-01-15T17:12:50.242Z  INFO 12408 --- [Shop] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-15T17:12:50.669Z  INFO 12408 --- [Shop] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5ed25612
+2026-01-15T17:12:50.669Z  INFO 12408 --- [Shop] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-15T17:12:51.038Z  INFO 12408 --- [Shop] [main] liquibase.database                       : Set default schema name to public
+2026-01-15T17:12:52.102Z  INFO 12408 --- [Shop] [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-15T17:12:52.517Z  INFO 12408 --- [Shop] [main] liquibase.ui                             : Database is up to date, no changesets to execute
+2026-01-15T17:12:52.517Z  INFO 12408 --- [Shop] [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : UPDATE SUMMARY
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : Run:                          0
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : Previously run:              20
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : Filtered out:                 0
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : -------------------------------
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : Total change sets:           20
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.util                           : Update summary generated
+2026-01-15T17:12:52.545Z  INFO 12408 --- [Shop] [main] liquibase.command                        : Command execution complete
+2026-01-15T17:12:53.520Z  INFO 12408 --- [Shop] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-15T17:12:53.648Z  INFO 12408 --- [Shop] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-01-15T17:12:53.721Z  INFO 12408 --- [Shop] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-15T17:12:54.411Z  INFO 12408 --- [Shop] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-15T17:12:54.601Z  INFO 12408 --- [Shop] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.10
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-15T17:12:56.548Z  INFO 12408 --- [Shop] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-15T17:12:56.553Z  INFO 12408 --- [Shop] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-15T17:12:58.682Z  WARN 12408 --- [Shop] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-15T17:12:59.200Z  INFO 12408 --- [Shop] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailServiceImpl
+2026-01-15T17:12:59.481Z DEBUG 12408 --- [Shop] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-01-15T17:13:00.045Z  WARN 12408 --- [Shop] [main] o.s.b.a.f.FreeMarkerAutoConfiguration    : Cannot find template location: [classpath:/templates/] (please add some templates, check your FreeMarker configuration, or set spring.freemarker.check-template-location=false)
+2026-01-15T17:13:00.213Z  INFO 12408 --- [Shop] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/api'
+2026-01-15T17:13:00.238Z  INFO 12408 --- [Shop] [main] ait._1.shop.ShopApplication              : Started ShopApplication in 16.123 seconds (process running for 18.493)
+2026-01-15T17:13:00.241Z  WARN 12408 --- [Shop] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-01-15T17:13:00.241Z  WARN 12408 --- [Shop] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-01-15T17:13:09.137Z  INFO 12408 --- [Shop] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-15T17:13:09.216Z  INFO 12408 --- [Shop] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-15T17:13:09.227Z  INFO 12408 --- [Shop] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-15T17:13:09.232Z  INFO 12408 --- [Shop] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-15T17:13:09.251Z  INFO 12408 --- [Shop] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

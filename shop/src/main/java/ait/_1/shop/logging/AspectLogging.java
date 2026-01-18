@@ -1,0 +1,74 @@
+package ait._1.shop.logging;
+
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+// Аннотация @Aspect определяет, что этот класс является аспектом.
+// Задача класса аспекта - содержать поинткаты и адвайсы.
+// Поинткат - это правило, которое определяет, к каким целям
+// должен быть применён адвайс.
+// Адвайс - это дополнительная логика, которая внедряется в основную логику.
+@Aspect
+@Component
+public class AspectLogging {
+
+    private Logger logger = LoggerFactory.getLogger(AspectLogging.class);
+
+    // public double calculate(int v1, double v2)
+    // public double calculate(double[] array)
+    // @Pointcut(.....calculate(..))  ->  такой поинткат применится к обоим методам
+    // @Pointcut(.....calculate(int, double))  ->  такой поинткат применится только к первому методу
+
+    @Pointcut("execution(* ait._1.shop.service.ProductServiceImpl.saveProduct(..))")
+    public void saveProduct() {}
+
+    @Before("saveProduct()")
+    public void beforeSavingProduct(JoinPoint joinPoint) {
+        Object[] args = joinPoint.getArgs();
+        logger.info("Method saveProduct of the class ProductServiceImpl called with argument {}", args[0]);
+    }
+
+    @After("saveProduct()")
+    public void afterSavingProduct() {
+        logger.info("Method saveProduct of the class ProductServiceImpl finished its work");
+    }
+
+    @Pointcut("execution(* ait._1.shop.service.ProductServiceImpl.getById(..))")
+    public void getProductById() {}
+
+    @AfterReturning(
+            pointcut = "getProductById()",
+            returning = "result"
+    )
+    public void afterReturningProductById(Object result) {
+        logger.info("Method getById of the class ProductServiceImpl successfully returned result: {}", result);
+    }
+
+    @AfterThrowing(
+            pointcut = "getProductById()",
+            throwing = "e"
+    )
+    public void exceptionWhileGettingProductById(Exception e) {
+        logger.warn("Method getById of the class ProductServiceImpl threw an exception: {}", e.getMessage());
+    }
+
+    @Pointcut("execution(* ait._1.shop.service.ProductServiceImpl.*(..))")
+    public void allProductServiceMethods() {}
+
+    @Before("allProductServiceMethods()")
+    public void beforeStartingMethod(JoinPoint joinPoint) {
+          String methodName = joinPoint.getSignature().getName();
+          Object[] args = joinPoint.getArgs();
+
+          logger.info("Method {} is called with arguments {}", methodName, args);
+    }
+
+    @After("allProductServiceMethods()")
+    public void afterRunningMethod(JoinPoint joinPoint) {
+        String methodName = joinPoint.getSignature().getName();
+        logger.info("Method {} of the class ProductServiceImpl finished its work", methodName);
+    }
+}
